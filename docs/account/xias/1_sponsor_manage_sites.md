@@ -48,6 +48,8 @@ Creating a Site is the first phase of sponsoring access for external collaborato
 
         {{ read_csv("account/xias/_res/rcs_uri.csv") }}
 
+UAB VPN (vpn.uab.edu) is required for XIAS users who need to access RCS services that require a VPN connection.
+
         <!-- markdownlint-disable MD046 -->
         !!! tip
 
