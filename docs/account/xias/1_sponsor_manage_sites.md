@@ -48,15 +48,15 @@ Creating a Site is the first phase of sponsoring access for external collaborato
 
         {{ read_csv("account/xias/_res/rcs_uri.csv") }}
 
-UAB VPN (vpn.uab.edu) is required for XIAS users who need to access RCS services that require a VPN connection.
+     UAB VPN (vpn.uab.edu) is required for XIAS users who need to access RCS services that require a VPN connection.
 
-        <!-- markdownlint-disable MD046 -->
-        !!! tip
+    <!-- markdownlint-disable MD046 -->
+    !!! tip
 
-            If you aren't sure which URI to use for an RCS resource, please [Contact Support](../../help/support.md).
+        If you aren't sure which URI to use for an RCS resource, please [Contact Support](../../help/support.md).
 
-            For other UAB resources, please contact <UserServices@uab.edu>.
-        <!-- markdownlint-enable MD046 -->
+        For other UAB resources, please contact <UserServices@uab.edu>.
+    <!-- markdownlint-enable MD046 -->
 
     Below is an example of a filled in form.
 
