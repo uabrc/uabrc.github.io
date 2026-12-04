@@ -107,7 +107,7 @@ All RCS services require two-factor authentication (2FA).
 
 ### UAB Campus Network VPN Access
 
-All XAIS users are required to register for UAB Campus Network VPN access to use RCS services.
+All XIAS users are required to register for UAB Campus Network VPN access to use RCS services.
 
 {% include "account/_template/first_time_vpn.md.j2" %}
 
