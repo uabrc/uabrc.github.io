@@ -99,9 +99,15 @@ Before starting, you'll need the following prerequisites.
 
 From here, you may create an [RCS Account](../rcs/index.md).
 
-All RCS services require two-factor authentication (2FA) and some require UAB Campus Network VPN access.
+### Two-Factor Authentication (2FA)
+
+All RCS services require two-factor authentication (2FA).
 
 {% include "account/_template/first_time_2fa.md.j2" %}
+
+### UAB Campus Network VPN Access
+
+All XAIS users are required to register for UAB Campus Network VPN access to use RCS services.
 
 {% include "account/_template/first_time_vpn.md.j2" %}
 
