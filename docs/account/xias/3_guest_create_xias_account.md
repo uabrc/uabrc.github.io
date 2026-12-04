@@ -97,7 +97,7 @@ Before starting, you'll need the following prerequisites.
 
 ## Next Steps
 
-After your XIAS account has been created, you will need to undergo ID verification with UAB IT to be given VPN access. This is done over a Zoom meeting, and photo ID is required. Contact <AskIT@uab.edu> to request access to [Two-Factor Authentication (2FA)](https://www.uab.edu/it/home/security/2-factor) and the [UAB Campus Network VPN](https://www.uab.edu/it/home/tech-solutions/network/vpn).
+After your XIAS account has been created, you will need to undergo ID verification with UAB IT to be given VPN access. This is done over a Zoom meeting, and government-issued photo ID is required. International collaborators without a United States ID can use a valid passport instead. Contact <askit@uab.edu> to request access to [Two-Factor Authentication (2FA)](https://www.uab.edu/it/home/security/2-factor) and the [UAB Campus Network VPN](https://www.uab.edu/it/home/tech-solutions/network/vpn).
 
 After getting access to the UAB VPN, you may create an [RCS Account](../rcs/index.md).
 

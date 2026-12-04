@@ -6,6 +6,12 @@ categories:
 
 # VPN Access Requirement for Research Computing Services
 
+<!-- markdownlint-disable MD046 -->
+!!! note
+
+    XIAS sponsors should add `https://vpn.ad.uab.edu` to XIAS site URIs, not `https://vpn.uab.edu`. This has been noted below
+<!-- markdownlint-enable MD046 -->
+
 Beginning Thursday evening, December 10, we will be implementing changes to how users access UAB RC computing and storage services as part of our ongoing efforts to strengthen security.
 
 <!-- more -->
@@ -20,9 +26,9 @@ UAB users will need to be connected to either the campus network or the universi
 
 External collaborators with XIAS accounts will need to have their accounts enabled for VPN access to continue using UABRC services remotely.
 
-XIAS Sponsors: Please add the vpn.uab.edu URI to the list of approved URIs in your active XIAS projects.
+**XIAS Sponsors**: Please add the `https://vpn.ad.uab.edu` URI to the list of approved URIs in your active XIAS projects.
 
-XIAS Users: You will need to undergo identity verification through UAB IT before being granted access to the VPN. Please contact `askit@uab.edu` to set up a meeting. Meetings are performed over Zoom and photo ID is required. After verification is complete, DUO authentication will be enabled, and you will be able to access the VPN and UABRC services.
+**XIAS Users**: You will need to undergo identity verification through UAB IT before being granted access to the VPN. Please contact `askit@uab.edu` to set up a meeting. Meetings are performed over Zoom and government-issued photo ID is required. For international collaborators without a United States ID, a valid passport can be used for ID. After verification is complete, DUO authentication will be enabled, and you will be able to access the VPN and UABRC services.
 
 ## Affected Services
 

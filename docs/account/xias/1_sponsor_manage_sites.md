@@ -48,7 +48,7 @@ Creating a Site is the first phase of sponsoring access for external collaborato
 
         {{ read_csv("account/xias/_res/rcs_uri.csv") }}
 
-     UAB VPN (`vpn.uab.edu`) is required for XIAS users to access RCS services. The `https://vpn.uab.edu` URI must be added to the form's URIs filed for every XIAS account.
+     UAB VPN is required for XIAS users to access RCS services. The `https://vpn.ad.uab.edu` URI must be added to the form's URIs filed for every XIAS account.
 
     <!-- markdownlint-disable MD046 -->
     !!! tip
