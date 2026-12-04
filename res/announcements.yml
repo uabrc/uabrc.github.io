@@ -5,7 +5,7 @@ announcements:
     content: |
       Research Computing services will be moving behind the UAB VPN on Thursday, December 10, 2026, beginning in the evening.
 
-      After this change, users accessing the following services remotely will need to connect to the [UAB VPN](https://www.uab.edu/it/home/tech-solutions/network/vpn) first:
+      After this change, users accessing the following services remotely will need to connect to the [UAB VPN](https://www.uab.edu/it/home/tech-solutions/network/vpn).
     posted_date: 2026-12-10
 
 no_announcements: '!!! info "Look for future announcements here."'
