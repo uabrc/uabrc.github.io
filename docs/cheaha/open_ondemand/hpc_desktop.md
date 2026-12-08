@@ -176,7 +176,7 @@ These steps should be performed each time you would like to create a tunnel.
 
     ![!VSCode Command Palette showing tunnel selection with a tunnel highlighted.](./images/vscode_tunnel_palette_tunnel_selection.png)
 
-After the previous step, you should be connected to your tunnel. Now your local VSCode window is acting as a front-end for processing and file access occuring on Cheaha.
+After the previous step, you should be connected to your tunnel. Now your local VSCode window is acting as a front-end for processing and file access occurring on Cheaha.
 
 ### VSCode Remote Tunnel Known Issues
 
@@ -192,16 +192,16 @@ Check the **"Interactive Apps"** menu for your software before starting HPC Desk
 
 ### Find Your Software
 
-Cheaha uses `Lmod` to manage software modules. Loading a module makes that software available in your current shell, it does not install a new copy. Open a terminal on Cheaha and search for your software. For example, to find MATLAB, run:
+Cheaha uses `Lmod` to manage software modules. Loading a module makes that software available in your current shell, it does not install a new copy. Open a terminal on Cheaha and search for your software. For example, to find [Connectome Workbench](https://humanconnectome.org/software/connectome-workbench) an open source discovery and visualization tool for neuroimaging data:
 
 ```bash
-module spider matlab
+module spider connectome
 ```
 
 The results show matching modules and versions. Note the full module name for the version you need. A module name may include compiler or library information as well as the software version. You can also list available modules with the command:
 
 ```bash
-module avail matlab
+module avail connectome
 ```
 
 You do not have administrator access to install software for all users. However, you can install supported software within your own user space (account), including containers, and packages in Conda environments. Use a compute node for environment creation and other installation tasks that require substantial resources. See [Modules](../software/modules.md#pre-installed-modules) for more information about finding and loading software. See [Creating a Conda Environment](../../workflow_solutions/using_anaconda.md#create-an-environment) for more information on managing (creating, and using) conda environments. Look through our [Containers on Cheaha](../../workflow_solutions/getting_containers.md#containers-on-cheaha) guide on how to use Containers on the cluster. If you cannot find the software module, or install the software yourself, see our [Software Installation](../software/software.md#software-installation) guide or contact [Research Computing](../../index.md#how-to-contact-us) for help with installing your software.
@@ -253,15 +253,15 @@ You can run the `module list` command to see all currently loaded modules. Check
 
 If Lmod reports prerequisites or conflicts, follow its instructions and consult the [module loading guidance](../../cheaha/software/modules.md#best-practice-for-loading-modules).
 
-Enter the application's launch command in the same terminal. The module name and launch command may differ. For example, after loading an available MATLAB module, run:
+Enter the application's launch command in the same terminal. The module name and launch command may differ. For example, after loading an available connectome module, run:
 
 ```bash
-matlab &
+wb_view &
 ```
 
 The application window should open within HPC Desktop. The `&` runs the command in the background so you can continue using the terminal (you do not have to include this). You can leave it out if you want to see application process messages in the terminal. They may also still appear in that terminal.
 
-![!Image showing MATLAB GUI running within a HPC Desktop Session](images/ood_hpc_matlab.png)
+![!Image showing Connectome Workbench GUI running within a HPC Desktop Session](images/ood_hpc_connectome.png)
 
 #### GUI Available Through Conda Environments
 
@@ -271,7 +271,7 @@ Make Conda available by loading the Conda modules available on Cheaha (`Miniforg
 conda activate ENVIRONMENT_NAME
 ```
 
-Replace ENVIRONMENT_NAME with the name of your existing environment:
+Replace ENVIRONMENT_NAME with the name of your existing environment.
 
 Run the application's launch command in the same terminal. Activating the environment makes its installed software available, it does not start the application, you will have to run the specific command for running the application. See [Activate an Environment](../../workflow_solutions/using_anaconda.md#activate-an-environment) for setup guidance.
 
@@ -301,9 +301,9 @@ Save your work regularly. The session ends when it reaches the requested time li
 1. Return to the **My Interactive Sessions** page.
 1. Select **Delete** on the session card to release the allocated resources, if you finish your workflow before your alloted time elapses.
 
-Closing the browser tab does not end the job. You can reconnect to a running session from **My Interactive Sessions**.
+Closing the browser tab does not end the job. You can reconnect to a running session from **My Interactive Sessions**. Keep the terminal used to launch the application open while you work. Closing it may also close the application. You can close the browser tab and reconnect to your HPC Desktop later, provided your session is still running.
 
-### Troubleshooting
+### Known Issues and Troubleshooting
 
 Below are some common issues with running your GUI on Cheaha.
 
@@ -323,8 +323,15 @@ Save any work you can. Start a new session with enough total memory for the appl
 
 Follow [Debugging OOD Job Failures](../open_ondemand/ood_layout.md#debugging-ood-job-failures) to collect the session logs. Include the job ID, requested resources, and any Environment Setup commands when contacting us. If you use module collections, always give a collection a name when saving it. An unnamed `module save` creates a default collection that can interfere with HPC Desktop startup. See [Saving Modules Using Collections](../software/modules.md#saving-modules-using-collections).
 
+<!-- markdownlint-disable MD046 -->
+!!! important
+
+    Uploading or transferring large files through OOD's File Browser may cause proxy error. We recommend using Globus to upload or transfer large files (>100MB).
+
+<!-- markdownlint-disable MD046 -->
+
 ### Get Help
 
 Contact [Research Computing](../../help/support.md) if you need help finding software or starting an application. Include the software name, module version, job ID, and exact error message so we can help investigate.
 
-For a workflow you use often, Open OnDemand (OOD) supports the creation of Sandbox Apps see [Creating Sandbox Apps](../../workflow_solutions/creating_sandbox_apps.md) to learn about building a dedicated app.
+For a workflow you use often, OOD supports the creation of Sandbox Apps see [Creating Sandbox Apps](../../workflow_solutions/creating_sandbox_apps.md) to learn about building a dedicated app.
