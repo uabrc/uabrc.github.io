@@ -1,21 +1,8 @@
-Partition,Time Limit in Hours,Nodes (Limit/Partition),Cores/Node (Limit/Person),Mem GB/Node (Limit/Person),GPU/Node (Limit/Person)
-**cpu: amd**,,,,,
-amd-hdr100,150,34 (5),128 (264),504 (3072),
+Node Class,Time Limit in Hours,Nodes (Limit/Partition),Cores/Node (Limit/Person),RAM GiB/Node (Limit/Person),GPUs/Node (Limit/Person),GPU VRAM (GiB)
+**CPU: amd**,,,,,
+CPU,150,34 (5),128 (264),512 (3072),None
+
 ,,,,,
-**cpu: intel**,,,,,
-express,2,51 (~),48 (264),754 (3072),
-short,12,51 (44),48 (264),754 (3072),
-medium,50,51 (44),48 (264),754 (3072),
-long,150,51 (5),48 (264),754 (3072),
-,,,,,
-**gpu: ampere**
-amperenodes,12,20 (TBD),32 (64),189 (384),2 (4)
-amperenodes-medium,48,20 (TBD),32 (64),189 (384),2 (4)
-,,,,,
-**gpu: pascal**,,,,,
-pascalnodes,12,18 (~),28 (56),252 (500),4 (8)
-pascalnodes-medium,48,7 (~),28 (56),252 (500),4 (8)
-,,,,,
-**mem: large**
-largemem,50,13 (10),24 (290),755 (7168),
-largemem-long,150,5 (10),24 (290),755 (7168),
+**GPU**
+A100,48,20 (TBD),128 (264),512 (3072),2 (4),80
+H200,48,7 (TBD),192 (264),1500 (3072),8 (8),140
