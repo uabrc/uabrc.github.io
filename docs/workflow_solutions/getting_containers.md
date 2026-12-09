@@ -2,9 +2,16 @@
 
 Containers help to manage software installations and all their dependencies in a single large image. These containers are a self-contained operating system along with any software the container creator added. Containers avoid software conflicts due to versioning as well as OS incompatibility and can be run on most, if not all, operating systems.
 
-The most common container engine is called Docker. Docker is an open-source platform for building, deploying, running, updating, and managing containers and has distributions for Linux, Windows, and Mac. Apptainer is another common container engine specialized for use on HPC systems such as Cheaha where Docker cannot be used.
+The most common container engine is called Docker. Docker is an open-source platform for building, deploying, running, updating, and managing containers and has distributions for Linux, Windows, and Mac. Apptainer is another common container engine specifically designed for HPC environments such as Cheaha where Docker cannot be used.
 
-## Fantastic Containers and Where to Find Them
+<!-- markdownlint-disable MD046 -->
+!!! important
+
+    Cheaha now uses Apptainer instead of SingularityCE as its container runtime. Apptainer is a closely related fork of SingularityCE, so most existing Singularity commands, workflows, and container images should continue to work as before. Most users will not need to make any changes. If you encounter unexpected behavior or compatibility issues, please report them.
+
+<!-- markdownlint-enable MD046 -->
+
+## Containers and Where to Find Them
 
 Docker containers are available in <https://hub.docker.com/>. This docker hub repository allows to share containers and use pre-existing docker images.
 
@@ -21,6 +28,12 @@ Cheaha provides Apptainer on all compute nodes, so there is no need to load an A
 ``` bash
 apptainer --version
 ```
+<!-- markdownlint-disable MD046 -->
+!!! note
+
+    When running `apptainer shell <image.sif> to enter a container built using Singularity, you may still see `Singularity>` as your terminal prompt, even though Apptainer is being used to run the container on Cheaha. This is expected behavior because the prompt may retain the name of the tool used to build the container image. The prompt does not necessarily indicate which runtime is currently executing the container.
+
+<!-- markdownlint-enable MD046 -->
 
 ### Pull Apptainer Images
 
@@ -65,7 +78,7 @@ Both the `Pascalnodes` and `Amperenodes` partitions use NVIDIA GPUs. Therefore, 
 Apptainer run --nv [other-run-flags] <image.sif> [image-software-flags]
 ```
 
-The `--nv` tells Apptainer to bind the NVIDIA driver libraries and GPU devices into the container. This ensures your containerized application can access the GPU as if it were running on the host. An example tutorial demonstrating how to run Parabricks software with GPU support using the `--nv` flag can be found in our [Parabricks Case Study](../education/case_studies.md#parabricks-testing-on-amperenodes-on-cheaha). For more details on usage of `--nv` flag refer to the [Singulairty Official Documentation](https://docs.sylabs.io/guides/3.5/user-guide/gpu.html).
+The `--nv` tells Apptainer to bind the NVIDIA driver libraries and GPU devices into the container. This ensures your containerized application can access the GPU as if it were running on the host. An example tutorial demonstrating how to run Parabricks software with GPU support using the `--nv` flag can be found in our [Parabricks Case Study](../education/case_studies.md#parabricks-testing-on-amperenodes-on-cheaha). For more details on usage of `--nv` flag refer to the [Apptainer Documentation](https://apptainer.org/docs/user/main/gpu.html).
 
 ### Apptainer Paths
 
@@ -78,7 +91,7 @@ apptainer run --bind /data/project/UABRC/my_data image.sif -i /data/project/UABR
 You can also alias the bind path to a shorter name and use it in the command. In that case, the bind option would look like `--bind </directory_path>:</alias>`. For example, if I was running a container and was giving the `my_data` directory as an input, I could alias it to `/input_data` and use it in the command like so:
 
 ``` bash
-singularity run --bind /data/project/UABRC/my_data:/input_data image.sif -i /input_data
+apptainer run --bind /data/project/UABRC/my_data:/input_data image.sif -i /input_data
 ```
 
 These bind paths can be used in both `exec` and `shell` subcommands as well.
@@ -330,12 +343,12 @@ Click on "Container Registry" and then click the container, usually in the forma
 
 The next set of instructions will guide you through how to complete the install process for the container on Cheaha or on other platforms.
 
-#### Run UAB RC Community Containers on Cheaha Using Singularity
+#### Run UAB RC Community Containers on Cheaha Using Apptainer
 
-On Cheaha, you can pull a container using Singularity by running the `singularity pull` command, an example is shown below. Ensure you are in the preferred location you would like to use the container from.
+On Cheaha, you can pull a container using apptainer by running the `apptainer pull` command, an example is shown below. Ensure you are in the preferred location you would like to use the container from.
 
 ``` bash
-singularity pull <preferredName.sif> docker://code.rc.uab.edu:4567/rc-data-science/community-containers/<name of container/name of container:tag>
+apptainer pull <preferredName.sif> docker://code.rc.uab.edu:4567/rc-data-science/community-containers/<name of container/name of container:tag>
 ```
 
 In the above command, `<preferredName.sif>` is a file name placeholder you should replace with your preferred container image filename. For example you can rename the file as "`alphafold3.sif`". The **`4567`** is the specific port for our GitLab container registry. For the `<name of container/name of container:tag>` placeholder, you will need to replace this placeholder with the specific path with the image name and tag of the container you want to pull.
@@ -343,22 +356,22 @@ In the above command, `<preferredName.sif>` is a file name placeholder you shoul
 A sample code is shown below
 
 ``` bash
-singularity pull alphafold3.sif docker://code.rc.uab.edu:4567/rc-data-science/community-containers/alphafold3/alphafold3:cd48cee5
+apptainer pull alphafold3.sif docker://code.rc.uab.edu:4567/rc-data-science/community-containers/alphafold3/alphafold3:cd48cee5
 ```
 
-After the singularity file (.sif) is created, you can run your container using the `singularity run` or `singularity exec` commands with the appropriate options. Please refer to the `README` file provided in the container repository or look for documentation specific to the container. Please see our [guide for using Containers (with singularity) on Cheaha](#containers-on-cheaha).You should see an output like in the image below.
+After the Apptainer file (.sif) is created, you can run your container using the `apptainer run` or `apptainer exec` commands with the appropriate options. Please refer to the `README` file provided in the container repository or look for documentation specific to the container. Please see our [guide for using Containers (with apptainer) on Cheaha](#containers-on-cheaha).You should see an output like in the image below.
 
 ![Output after running singularity pull command](./images/singularity-terminal-ouput.png)
 
 #### Run UAB RC Community Containers on a Virtual Machine (e.g. cloud.rc) or on Windows Using Docker
 
-You can also pull this container using either Docker or Singularity, assuming you are running a Virtual Machine (VM) on a cloud instance or on a Windows machine. You will need to have either Docker or Singularity installed, then pull a container from the registry by running the command in your machine's terminal. The instructions for using Singularity are same as for running [Singularity on Cheaha](#run-uab-rc-community-containers-on-cheaha-using-singularity). See instructions on how to pull a container using Docker in your VM's terminal.
+You can also pull this container using either Docker or Apptainer, assuming you are running a Virtual Machine (VM) on a cloud instance or on a Windows machine. You will need to have either Docker or Apptainer installed, then pull a container from the registry by running the command in your machine's terminal. The instructions for using Apptainer are same as for running [Apptainer on Cheaha](#run-uab-rc-community-containers-on-cheaha-using-apptainer). See instructions on how to pull a container using Docker in your VM's terminal.
 
 ``` bash
 docker pull docker://code.rc.uab.edu:0000/rc-data-science/community-containers/<name of container>
 ```
 
-This will pull the image and setup the container for use. As with all containers, `docker run` along with the right flags/option will run the container. Please refer to the `README` file provided in the container repository, or look for documentation specific to the container. Please see our documentation for [using Singularity on a cloud instance](#using-containers-on-uab-rc-cloud-cloudrcuabedu).
+This will pull the image and setup the container for use. As with all containers, `docker run` along with the right flags/option will run the container. Please refer to the `README` file provided in the container repository, or look for documentation specific to the container. Please see our documentation for [using Apptainer on a cloud instance](#using-containers-on-uab-rc-cloud-cloudrcuabedu).
 
 ## Sharing Containers Using UAB GitLab Container Registry
 
