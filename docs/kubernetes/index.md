@@ -16,7 +16,7 @@ Kubernetes (also known as `K8s`, named because there are 8 letters between 'K' a
 
 Below are some widely known benefits/uses of Kubernetes for researchers;
 
-1. **Reproducible Environments:** As researchers, you can now easily run applications in [Singularity containers](../workflow_solutions/getting_containers.md), ensuring seamless collaborations and reproducibility across labs, projects and platforms. Code, dependencies, and packages can be built into container environments that can be easily reproduced to ensure workflows are replicated exactly the same. Reducing the age long problem of "It works for me with my setup".
+1. **Reproducible Environments:** As researchers, you can now easily run applications in [Apptainer containers](../workflow_solutions/getting_containers.md), ensuring seamless collaborations and reproducibility across labs, projects and platforms. Code, dependencies, and packages can be built into container environments that can be easily reproduced to ensure workflows are replicated exactly the same. Reducing the age long problem of "It works for me with my setup".
 
 1. **Quicker Environment Setups:** Kubernetes will give you on-demand access to isolated, fully configured environments that you can launch yourself. Whether it’s a Jupyter notebook with pre-installed libraries, a containerized web app, or an RStudio server instance, Kubernetes allows researchers to spin up tools in seconds to meet your needs.
 
