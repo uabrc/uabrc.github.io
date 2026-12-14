@@ -7,7 +7,7 @@ The most common container engine is called Docker. Docker is an open-source plat
 <!-- markdownlint-disable MD046 -->
 !!! important
 
-    Cheaha now uses Apptainer instead of SingularityCE as its container runtime. Apptainer is a closely related fork of SingularityCE, so most existing Singularity commands, workflows, and container images should continue to work as before. Most users will not need to make any changes. If you encounter unexpected behavior or compatibility issues, please report them.
+    Cheaha now uses Apptainer instead of SingularityCE as its container runtime. Apptainer is a closely related fork of SingularityCE, so existing Singularity commands, workflows, and container images should continue to work as before. Most users will not need to make any changes. If you encounter unexpected behavior or compatibility issues, please [Contact Us](../index.md#how-to-contact-us).
 
 <!-- markdownlint-enable MD046 -->
 
@@ -31,7 +31,7 @@ apptainer --version
 <!-- markdownlint-disable MD046 -->
 !!! note
 
-    When running `apptainer shell <image.sif> to enter a container built using Singularity, you may still see `Singularity>` as your terminal prompt, even though Apptainer is being used to run the container on Cheaha. This is expected behavior because the prompt may retain the name of the tool used to build the container image. The prompt does not necessarily indicate which runtime is currently executing the container.
+    When you run `apptainer shell <image.sif>` to enter a container on Cheaha, the terminal prompt depends on which tool was used to build the image. If the image was built with Singularity, the prompt will show `Singularity>`. If it was built with Apptainer, it will show `Apptainer>`. This is normal and does not indicate which runtime is currently being used.
 
 <!-- markdownlint-enable MD046 -->
 
