@@ -72,10 +72,10 @@ It's important to note that both `run` and `exec` enter the container as part of
 
 To run GPU-enabled applications within a Apptainer container, you must explicitly enable GPU access when launching the container. Apptainer provides specific flags to expose the host system’s GPU devices and drivers inside the container.
 
-Both the `Pascalnodes` and `Amperenodes` partitions use NVIDIA GPUs. Therefore, you will have to run Apptainer with the `--nv` option to enable GPU support:
+Since both the `A100` and `H200` GPUs currently available in our cluster are NVIDIA GPUs, you will have to run Apptainer with the `--nv` option to enable GPU support:
 
 ```bash
-Apptainer run --nv [other-run-flags] <image.sif> [image-software-flags]
+apptainer run --nv [other-run-flags] <image.sif> [image-software-flags]
 ```
 
 The `--nv` tells Apptainer to bind the NVIDIA driver libraries and GPU devices into the container. This ensures your containerized application can access the GPU as if it were running on the host. An example tutorial demonstrating how to run Parabricks software with GPU support using the `--nv` flag can be found in our [Parabricks Case Study](../education/case_studies.md#parabricks-testing-on-amperenodes-on-cheaha). For more details on usage of `--nv` flag refer to the [Apptainer Documentation](https://apptainer.org/docs/user/main/gpu.html).
