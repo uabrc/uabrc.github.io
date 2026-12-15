@@ -130,6 +130,6 @@ Cell Ranger is a proprietary software developed by [10x Genomics](https://www.10
     cellranger cellranger-9.0.1
     ```
 
-## Singularity Containers
+## Apptainer Containers
 
-Containers are a very useful resource for installing software without needing administrator permission. Please read the full documentation about singularity and containers on our [main Singularity page](../../workflow_solutions/getting_containers.md#containers-on-cheaha).
+Containers are a very useful resource for installing software without needing administrator permission. Please read the full documentation about Apptainer and containers on our [main Apptainer page](../../workflow_solutions/getting_containers.md#containers-on-cheaha).

@@ -5,5 +5,5 @@ Anaconda3     ,"Software that can install the Python language, Python packages, 
 Matlab        ,Matlab language and development environment. We recommend using our [Open OnDemand Matlab interactive app](../open_ondemand/ood_matlab.md).
 "R, Rstudio"  ,R language and RStudio IDE. We recommend using our [Open OnDemand RStudio interactive app](../open_ondemand/ood_rstudio.md).
 "SAS"         ,Statistical analysis software. Try our [Open OnDemand HPC Desktop interactive app](../open_ondemand/hpc_desktop.md).
-"Singularity" ,Software container engine. See our [Containers](../../workflow_solutions/getting_containers.md) page for more information.
+"Apptainer" ,Software container engine. See our [Containers](../../workflow_solutions/getting_containers.md) page for more information.
 "Stata"       ,Statistical analysis software. Try our [Open OnDemand HPC Desktop interactive app](../open_ondemand/hpc_desktop.md).
