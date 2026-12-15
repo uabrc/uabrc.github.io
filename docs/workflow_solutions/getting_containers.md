@@ -359,19 +359,23 @@ A sample code is shown below
 apptainer pull alphafold3.sif docker://code.rc.uab.edu:4567/rc-data-science/community-containers/alphafold3/alphafold3:cd48cee5
 ```
 
-After the Apptainer file (.sif) is created, you can run your container using the `apptainer run` or `apptainer exec` commands with the appropriate options. Please refer to the `README` file provided in the container repository or look for documentation specific to the container. Please see our [guide for using Containers (with apptainer) on Cheaha](#containers-on-cheaha).You should see an output like in the image below.
+Upon successful completion, the container image will be created in SIF format. You should see output similar to the example below.
 
-![Output after running singularity pull command](./images/singularity-terminal-ouput.png)
+![Output after running apptainer pull command](./images/apptainer-terminal-ouput.png)
+
+You can check the resulting image file size using `ls -lh alphafold3.sif`.
+
+Once the SIF image is created, you can run the container using `apptainer run` or `apptainer exec` with the appropriate options. Refer to the `README` file in the container repository or its documentation for container-specific instructions For additional guidance, see our [Containers (with apptainer) on Cheaha](#containers-on-cheaha) section.
 
 #### Run UAB RC Community Containers on a Virtual Machine (e.g. cloud.rc) or on Windows Using Docker
 
-You can also pull this container using either Docker or Apptainer, assuming you are running a Virtual Machine (VM) on a cloud instance or on a Windows machine. You will need to have either Docker or Apptainer installed, then pull a container from the registry by running the command in your machine's terminal. The instructions for using Apptainer are same as for running [Apptainer on Cheaha](#run-uab-rc-community-containers-on-cheaha-using-apptainer). See instructions on how to pull a container using Docker in your VM's terminal.
+You can also pull this container using either Docker or Apptainer, assuming you are running a Virtual Machine (VM) on a cloud instance or on a Windows machine. You will need to have either Docker or Apptainer installed, then pull a container from the registry by running the command in your machine's terminal. The instructions for using Apptainer are same as for running [Apptainer on Cheaha](#run-uab-rc-community-containers-on-cheaha-using-apptainer).
 
 ``` bash
 docker pull docker://code.rc.uab.edu:0000/rc-data-science/community-containers/<name of container>
 ```
 
-This will pull the image and setup the container for use. As with all containers, `docker run` along with the right flags/option will run the container. Please refer to the `README` file provided in the container repository, or look for documentation specific to the container. Please see our documentation for [using Apptainer on a cloud instance](#using-containers-on-uab-rc-cloud-cloudrcuabedu).
+This will pull the image and setup the container for use. As with all containers, `docker run` along with the right flags/option will run the container. Please refer to the `README` file provided in the container repository, or look for documentation specific to the container. Please see our documentation for [using containers on a cloud instance](#using-containers-on-uab-rc-cloud-cloudrcuabedu).
 
 ## Sharing Containers Using UAB GitLab Container Registry
 
