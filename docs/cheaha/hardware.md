@@ -36,6 +36,10 @@ Detailed hardware information, including processor and GPU makes and models, cor
 
 [Download the full table](./res/hardware_full_all.csv).
 
+{{ read_csv('cheaha/res/hardware_full_all_new.csv', keep_default_na=False) }}
+
+[Download the full table](./res/hardware_full_all_new.csv).
+
 The table below is a theoretical analysis of FLOPS (floating point operations per second) based on processor instructions and core counts, and is not a reflection of efficiency in practice.
 
 {{ read_csv('cheaha/res/flops_hpc.csv', keep_default_na=False) }}
