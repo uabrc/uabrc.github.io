@@ -1,15 +1,5 @@
 CPU Model,Architecture,Node(s),Cores per Node,Sockets,Cores per Socket,Threads per Core,NUMA Nodes,Total Memory per Node (GiB)
-"AMD EPYC 7713 64-Core Processor","x86_64","c0203",128,2,64,1,8,503.47
-"AMD EPYC 7713 64-Core Processor","x86_64","c0204",128,2,64,1,8,503.47
-"AMD EPYC 7713 64-Core Processor","x86_64","c0205",128,2,64,1,8,503.47
-"AMD EPYC 7713 64-Core Processor","x86_64","c0206",128,2,64,1,8,503.47
-"AMD EPYC 7713 64-Core Processor","x86_64","c0207",128,2,64,1,8,503.47
-"AMD EPYC 7713 64-Core Processor","x86_64","c0208",128,2,64,1,8,503.47
-"AMD EPYC 7713 64-Core Processor","x86_64","c0209",128,2,64,1,8,503.47
-"AMD EPYC 7713 64-Core Processor","x86_64","c0210",128,2,64,1,8,503.47
-"AMD EPYC 7713 64-Core Processor","x86_64","c0222",128,2,64,1,8,503.47
-"AMD EPYC 7763 64-Core Processor","x86_64","c0243",128,2,64,1,2,503.47
-"AMD EPYC 7763 64-Core Processor","x86_64","c0251",128,2,64,1,2,503.47
-"AMD EPYC 9655 96-Core Processor","x86_64","c0258",192,2,96,1,8,1511.13
-"AMD EPYC 9655 96-Core Processor","x86_64","c0259",192,2,96,1,8,1511.13
-"AMD EPYC 9655 96-Core Processor","x86_64","c0260",192,2,96,1,8,1511.13
+"AMD EPYC 7713 64-Core Processor","Zen 3","c0202-co235",128,2,64,1,8,503.47
+"AMD EPYC 7763 64-Core Processor","Zen 3","c0236-c0255",128,2,64,1,2,503.47
+"AMD EPYC 7763 64-Core Processor","Zen 3","c0251",128,2,64,1,2,503.47
+"AMD EPYC 9655 96-Core Processor","Zen5","c0258-c0260",192,2,96,1,8,1511.13
