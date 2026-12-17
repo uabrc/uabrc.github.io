@@ -1,4 +1,4 @@
-CPU Model,Architecture,Node(s),Cores per Node,Sockets,Cores per Socket,Threads per Core,NUMA Nodes,Total Memory per Node (GiB), Cores Per Die, Dies Per Node, Die Brand, Die Name, Die Frequency GHz, Memory Per Node (GiB)
+CPU Model,Architecture,Node(s),Cores per Node,Sockets,Cores per Socket,Threads per Core,NUMA Nodes,Total Memory per Node (GiB), Cores Per Die, Dies Per Node, Die Brand, Die Name, Die Frequency GHz, Memory Per Core (GiB)
 "AMD EPYC 7713 64-Core Processor","Zen 3","c0202-co235",128,2,64,1,8,503.47,,,,,,
 "AMD EPYC 7763 64-Core Processor","Zen 3","c0236-c0255",128,2,64,1,2,503.47,,,,,,
 "AMD EPYC 7763 64-Core Processor","Zen 3","c0251",128,2,64,1,2,503.47,,,,,,
