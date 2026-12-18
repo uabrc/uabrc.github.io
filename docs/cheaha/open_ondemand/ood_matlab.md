@@ -33,8 +33,6 @@ You may optionally verify that Python works correctly by entering `py.list(["hel
 
 ## Using a GPU With MATLAB
 
-Please see the [MATLAB Section on our GPU Page](../slurm/gpu.md#matlab).
-
 For more information on GPU efficiency please see [Making the Most of GPUs](../slurm/gpu.md#making-the-most-of-gpus).
 
 <!-- markdownlint-disable MD046 -->

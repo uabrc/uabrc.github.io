@@ -4,7 +4,7 @@ toc_depth: 3
 
 # Writing Slurm Batch Jobs
 
-This Slurm tutorial serves as a hands-on guide for users to create Slurm batch scripts based on their specific software needs and apply them for their respective usecases. It covers basic examples for beginners and advanced ones, including sequential and parallel jobs, array jobs, multithreaded jobs, GPU utilization jobs, and MPI (Message Passing Interface) jobs. To know which type of batch jobs are suitable for your pipeline/usecase, please refer to the [User Guide](#slurm-batch-job-user-guide) section.
+This Slurm tutorial serves as a hands-on guide for users to create Slurm batch scripts based on their specific software needs and apply them for their respective use cases. It covers basic examples for beginners and advanced ones, including sequential and parallel jobs, array jobs, multithreaded jobs, GPU utilization jobs, and MPI (Message Passing Interface) jobs. To know which type of batch jobs are suitable for your pipeline/use case, please refer to the [User Guide](#slurm-batch-job-user-guide) section.
 
 <!-- markdownlint-disable MD046 -->
 !!! note
@@ -14,7 +14,7 @@ This Slurm tutorial serves as a hands-on guide for users to create Slurm batch s
 
 ## Structure of a Slurm Batch Job
 
-Below is the template for a typical Slurm job submission in the Cheaha high-performance computing (HPC) system. The script begins with `#!/bin/bash`, indicating it is a bash script. The next step would be to declare Slurm configuration options, specifying the required resources for job execution. This section typically comprises parameters such as CPU count, partition, memory allocation, time limit, etc. Following the configuration, the script may include sections for loading necessary software or libraries required for the job.
+Below is the template for a typical Slurm job submission in the Cheaha high-performance computing (HPC) system. The script begins with `#!/bin/bash`, indicating it is a bash script. The next step would be to declare Slurm configuration options, specifying the required resources for job execution. This section typically comprises parameters such as CPU count, memory allocation, time limit, etc. Following the configuration, the script may include sections for loading necessary software or libraries required for the job.
 
 ```bash
 #!/bin/bash
@@ -26,11 +26,11 @@ Below is the template for a typical Slurm job submission in the Cheaha high-perf
 ...
 ```
 
-The last portion is running the actual code or software. Here, the computational task or program intended for execution is launched using specific commands and processes, which depends on the software used and overall computational workflow. For more detailed specification, refer to [Slurm job submission](../slurm/submitting_jobs.md). The following sections present practical examples for writing a Slurm batch script to specific use cases, and prerequisites to start with the tutorial.
+The last portion is running the actual code or software. Here, the computational task or program intended for execution is launched using specific commands and processes, which depends on the software used and overall computational workflow. For more detailed specification, refer to [Slurm job submission](../slurm/submitting_jobs.md). The following sections present practical examples of writing Slurm batch scripts for specific use cases, along with the prerequisites needed to begin the tutorial.
 
 ## Prerequisites
 
-If you're new to using Unix/Linux commands and bash scripting, we suggest going through the software carpentry lesson, [The Unix Shell](https://swcarpentry.github.io/shell-novice/). Also, we recommend reviewing the [Cheaha Hardware Information](../../cheaha/hardware.md) to help guide you in choosing appropriate partition and resources.
+If you're new to using Unix/Linux commands and bash scripting, we suggest going through the software carpentry lesson, [The Unix Shell](https://swcarpentry.github.io/shell-novice/). Also, we recommend reviewing the [Cheaha Hardware Information](../../cheaha/hardware.md) to help guide you in choosing appropriate resources.
 
 ## Slurm Batch Job User Guide
 
@@ -40,17 +40,17 @@ If you're new to using Unix/Linux commands and bash scripting, we suggest going 
     All parts of the tutorials here should be run in a job context, instead of on the login node. If you are new to Cheaha, the simplest way to get started is to use an [Open OnDemand HPC Desktop Job](../open_ondemand/hpc_desktop.md).
 <!-- markdownlint-enable MD046 -->
 
-This user guide provides comprehensive insight into different types of batch jobs, facilitating in identifying the most suitable job type for your specific tasks. With clear explanations and practical examples, you will gain a deeper understanding of sequential, parallel, array, multicore, GPU, and multi-node jobs, assisting to make informed decisions when submitting jobs on the Cheaha system.
+This user guide provides comprehensive insight into different types of batch jobs, facilitating in identifying the most suitable job type for your specific tasks. With clear explanations and practical examples, you will gain a deeper understanding of sequential, parallel, array, **multicore**, GPU, and **multi-node** jobs, assisting to make informed decisions when submitting jobs on Cheaha.
 
 1. [A Simple Slurm Batch Job](#example-1-a-simple-slurm-batch-job) is ideal for Cheaha users who are just starting with Slurm batch job submission. It uses a simple example to introduce new users to requesting resources with `sbatch`, printing the `hostname`, and monitoring batch job submission.
 
-1. [Sequential Job](#example-2-sequential-job) is used when tasks run one at a time sequentially. Adding more CPUs does not make a sequential job run faster. If you need to run many such sequential jobs simultaneously, you can submit it as an [array job](#example-4-array-jobs). For instance, a Python or R script that executes a series of steps—such as data loading, extraction, analysis, and output reporting—where each step must be completed before the next can begin.
+1. [Sequential Job](#example-2-sequential-job) is used when tasks run one at a time sequentially. Adding more CPUs does not make a sequential job run faster. If you need to run many such sequential jobs simultaneously, you can submit it as an [array job](#example-4-array-jobs). For instance, a Python or R script that performs a series of steps, such as data loading, extraction, analysis, and output reporting, with each step completing before the next begins, is considered a sequential workflow or job.
 
 1. [Parallel Jobs](#example-3-parallel-jobs) are suitable for executing multiple independent tasks/jobs simultaneously and efficiently distributing them across resources. This approach is particularly beneficial for small-scale tasks that cannot be split into parallel processes within the code itself. For example, consider a Python script that operates on different data set, in such a scenario, you can utilize `srun` to execute multiple instances of the script concurrently, each operating on a different dataset and on different resources.
 
-1. [Array Jobs](#example-4-array-jobs) are used for submitting and running multiple large number of identical tasks in parallel. They share the same code and execute with similar resource requirements. Instead of submitting multiple [sequential job](#example-2-sequential-job), you can submit a single array job, which helps to manage and schedule a large number of similar tasks efficiently. This improves efficiency, resource utilization, scalability, and ease of debugging. Array jobs can be designed for executing multiple instances of the same task with slight variations in inputs or parameters, such as perform [FastQC](https://home.cc.umanitoba.ca/~psgendb/doc/fastqc.help) processing on 10 different samples.
+1. [Array Jobs](#example-4-array-jobs) are used for submitting and running multiple large number of identical tasks in parallel. They share the same code and execute with similar resource requirements. Instead of submitting multiple [sequential job](#example-2-sequential-job), you can submit a single array job, which helps to manage and schedule a large number of similar tasks efficiently. This improves efficiency, resource utilization, scalability, and ease of debugging. Array jobs can be designed for executing multiple instances of the same task with slight variations in inputs or parameters, such as to perform [FastQC](https://home.cc.umanitoba.ca/~psgendb/doc/fastqc.help) processing on 10 different samples.
 
-1. [Mutlithreaded or Multicore Jobs](#example-5-multithreaded-or-multicore-job) are used when software inherently supports multithreaded parallelism, i.e, run independent tasks simultaneously on multicore processors. For instance, there are numerous software such as [MATLAB](https://www.mathworks.com/help/matlab/ref/parfor.html), [FEBio](https://help.febio.org/FebioUser/FEBio_um_3-4-Section-2.6.html), [Xplor-NIH](https://nmr.cit.nih.gov/xplor-nih/doc/current/helperPrograms/options.html) support running multiple tasks at the same time on multicore processors. Users or programmers do not need to modify the code; you can simply enable multithreaded parallelism by configuring the appropriate options.
+1. [Mutlithreaded or Multicore Jobs](#example-5-multithreaded-or-multicore-job) are used when software inherently supports multithreaded parallelism, i.e, run independent tasks simultaneously on multicore processors. For instance, there are numerous software such as [MATLAB](https://www.mathworks.com/help/matlab/ref/parfor.html), [FEBio](https://help.febio.org/FebioUser/FEBio_um_3-4-Section-2.6.html), [Xplor-NIH](https://nmr.cit.nih.gov/xplor-nih/doc/current/helperPrograms/options.html) that support running multiple tasks at the same time on **multicore** processors. Users or programmers do not need to modify the code; you can simply enable multithreaded parallelism by configuring the appropriate options.
 
 1. [GPU Jobs](#example-6-gpu-jobs) use massively parallel GPUs, which contain numerous cores designed to perform the same mathematical operations simultaneously. These examples can speed up pipelines and software designed to run on GPU-based systems and efficiently distribute tasks across cores to process large datasets in parallel. The software must be specially programmed to make use of GPUs, or no gains will be seen. Some software can automatically detect available GPUs, and others may require you to supply some sort of configuration. AI, deep learning and machine learning software benefit well from GPUs. Examples of software using GPUs include, but are not limited to, [Tensorflow](https://www.tensorflow.org/guide/gpu), [PyTorch](https://pytorch.org/get-started/locally/), and [Parabricks](../../education/case_studies.md#nvidia-clara-parabricks-for-performing-gpu-accelerated-genome-sequencing-analysis).
 
@@ -58,7 +58,7 @@ This user guide provides comprehensive insight into different types of batch job
 
 ### Example 1: A Simple Slurm Batch Job
 
-Let us start with a simple example to print `hostname` of the node where your job is submitted. In this script, the required resources are specified using Slurm directives (#SBATCH options). These include the job name, number of nodes and tasks, CPU and memory requirements, partition, and time limit. To learn more about individual Slurm parameters given in the example, please refer to [Slurm flag and environment variables](../slurm/submitting_jobs.md#slurm-flags-and-environment-variables) and the official [Slurm documentation](https://slurm.schedmd.com/).
+Let us start with a simple example to print `hostname` of the node where your job is submitted. In this script, the required resources are specified using Slurm directives (#SBATCH options). These include the job name, number of nodes and tasks, CPU and memory requirements, and time limit. To learn more about individual Slurm parameters given in the example, please refer to [Slurm flag and environment variables](../slurm/submitting_jobs.md#slurm-flags-and-environment-variables) and the official [Slurm documentation](https://slurm.schedmd.com/).
 
 To test this example, copy the below script in a file named `hostname.job`. This job executes the `hostname` command on a single node, using one task, one CPU core, 1 gigabyte of memory, with a time limit of 10 minutes. The output and error logs are directed to separate files with names based on their job name and ID. Email notifications can be enabled to receive updates when a job starts, completes, fails, or reaches the requested time limit. For a more detailed understanding of the individual parameters used in this script, please refer to the section on [Simple Batch Job](../slurm/submitting_jobs.md#a-simple-batch-job). The following script includes comments, marked with `###`, describing their functions. We will utilize this notation for annotating comments in subsequent examples.
 
@@ -71,7 +71,6 @@ To test this example, copy the below script in a file named `hostname.job`. This
 #SBATCH --ntasks=1              ### Number of Tasks
 #SBATCH --cpus-per-task=1       ### Number of Tasks per CPU
 #SBATCH --mem=1G                ### Memory required, 1 gigabyte
-#SBATCH --partition=express     ### Cheaha Partition
 #SBATCH --time=00:10:00         ### Estimated Time of Completion, 10 minutes
 #SBATCH --output=%x_%j.out      ### Slurm Output file, %x is job name, %j is job id
 #SBATCH --error=%x_%j.err       ### Slurm Error file, %x is job name, %j is job id
@@ -95,7 +94,7 @@ $ sbatch hostname.job
 Submitted batch job 26035322
 ```
 
-After submitting the job, Slurm will create the output and error files with job name `hostname` and id `26035322` as,
+After submitting the job, Slurm will create the output and error files with job name `hostname` and job id `26035322` as shown below, unless otherwise specified in the slurm configuration above,
 
 ```bash
 $ ls
@@ -108,8 +107,8 @@ The submitted job will be added to the Slurm queue and will wait for available r
 ```bash
 $ squeue -j 26035322
 
-JOBID      PARTITION    NAME        USER    ST       TIME  NODES NODELIST(REASON)
-26035322   express      hostname    USER    CG       0:01      1 c0156
+JOBID         NAME        USER    ST       TIME  NODES NODELIST(REASON)
+26035322      hostname    USER    CG       0:01      1 c0156
 ```
 
 The above output provides a snapshot of the job's status, resource usage, indicating that it is currently running on one node (c0156). The term `CG` refers to completing its execution. For more details refer to [Managing Slurm jobs](../slurm/job_management.md). If the job is successful, the `hostname_26035322.err` file will be empty/without error statement. You can print the result using,
@@ -119,6 +118,8 @@ $ cat hostname_26035322.out
 
 c0156
 ```
+
+Other states are possible. A complete list of job states is available at the [Official Documentation](https://slurm.schedmd.com/sacct.html#SECTION_JOB-STATE-CODES).
 
 ### Example 2: Sequential Job
 
@@ -131,7 +132,6 @@ This example illustrate a Slurm job that runs a Python script involving [NumPy](
 #SBATCH --ntasks=1                  ### Number of Tasks
 #SBATCH --cpus-per-task=1           ### Number of Tasks per CPU
 #SBATCH --mem=4G                    ### Memory required, 4 gigabyte
-#SBATCH --partition=express         ### Cheaha Partition
 #SBATCH --time=01:00:00             ### Estimated Time of Completion, 1 hour
 #SBATCH --output=%x_%j.out          ### Slurm Output file, %x is job name, %j is job id
 #SBATCH --error=%x_%j.err           ### Slurm Error file, %x is job name, %j is job id
@@ -174,11 +174,11 @@ You can review detailed information about finished jobs using `sacct` command fo
 ```bash
 $ sacct -j 26127143
 
-       JobID    JobName  Partition    Account  AllocCPUS      State ExitCode
+       JobID    JobName    Account  AllocCPUS      State ExitCode
 ------------ ---------- ---------- ---------- ---------- ---------- --------
-26127143          numpy    express      USER          1  COMPLETED      0:0
-26127143.ba+      batch                 USER          1  COMPLETED      0:0
-26127143.ex+     extern                 USER          1  COMPLETED      0:0
+26127143          numpy       USER          1  COMPLETED      0:0
+26127143.ba+      batch       USER          1  COMPLETED      0:0
+26127143.ex+     extern       USER          1  COMPLETED      0:0
 ```
 
 ### Example 3: Parallel Jobs
@@ -192,7 +192,6 @@ Multiple jobs or tasks can be executed simultaneously using `srun` within a sing
 #SBATCH --ntasks=3                      ### Number of Tasks
 #SBATCH --cpus-per-task=1               ### Number of Tasks per CPU
 #SBATCH --mem=4G                        ### Memory required, 4 gigabyte
-#SBATCH --partition=express             ### Cheaha Partition
 #SBATCH --time=01:00:00                 ### Estimated Time of Completion, 1 hour
 #SBATCH --output=%x_%j.out              ### Slurm Output file, %x is job name, %j is job id
 #SBATCH --error=%x_%j.err               ### Slurm Error file, %x is job name, %j is job id
@@ -254,14 +253,14 @@ The `sacct` report indicates that three CPUs have been allocated. The python scr
 ```bash
 $ sacct -j 27099591
 
-       JobID    JobName  Partition    Account  AllocCPUS      State ExitCode
------------- ---------- ---------- ---------- ---------- ---------- --------
-27099591       multijob    express      USER          3  COMPLETED      0:0
-27099591.ba+      batch                 USER          3  COMPLETED      0:0
-27099591.ex+     extern                 USER          3  COMPLETED      0:0
-27099591.0       python                 USER          1  COMPLETED      0:0
-27099591.1       python                 USER          1  COMPLETED      0:0
-27099591.2       python                 USER          1  COMPLETED      0:0
+       JobID    JobName    Account  AllocCPUS      State ExitCode
+------------ ---------- ---------- ---------- ---------- --------
+27099591       multijob       USER          3  COMPLETED      0:0
+27099591.ba+      batch       USER          3  COMPLETED      0:0
+27099591.ex+     extern       USER          3  COMPLETED      0:0
+27099591.0       python       USER          1  COMPLETED      0:0
+27099591.1       python       USER          1  COMPLETED      0:0
+27099591.2       python       USER          1  COMPLETED      0:0
 ```
 
 ### Example 4: Array Jobs
@@ -338,7 +337,6 @@ The python script runs individual array task concurrently on respective input ra
 #SBATCH --ntasks=1                   ### Number of Tasks
 #SBATCH --cpus-per-task=1            ### Number of Tasks per CPU
 #SBATCH --mem=4G                     ### Memory required, 4 gigabyte
-#SBATCH --partition=express          ### Cheaha Partition
 #SBATCH --time=01:00:00              ### Estimated Time of Completion, 1 hour
 ### Slurm Output file, %x is job name, %A is array job id, %a is array job index
 #SBATCH --output=logs/%x_%A_%a.out
@@ -389,17 +387,17 @@ The `sacct` report indicates that the job `33509888` consists of three individua
 ```bash
 $ sacct -j 33509888
 
-       JobID    JobName  Partition    Account  AllocCPUS      State ExitCode
------------- ---------- ---------- ---------- ---------- ---------- --------
-33509888_2   slurm_arr+    express      prema          1  COMPLETED      0:0
-33509888_2.+      batch                 prema          1  COMPLETED      0:0
-33509888_2.+     extern                 prema          1  COMPLETED      0:0
-33509888_0   slurm_arr+    express      prema          1  COMPLETED      0:0
-33509888_0.+      batch                 prema          1  COMPLETED      0:0
-33509888_0.+     extern                 prema          1  COMPLETED      0:0
-33509888_1   slurm_arr+    express      prema          1  COMPLETED      0:0
-33509888_1.+      batch                 prema          1  COMPLETED      0:0
-33509888_1.+     extern                 prema          1  COMPLETED      0:0
+       JobID    JobName    Account  AllocCPUS      State ExitCode
+------------ ---------- ---------- ---------- ---------- --------
+33509888_2   slurm_arr+      prema          1  COMPLETED      0:0
+33509888_2.+      batch      prema          1  COMPLETED      0:0
+33509888_2.+     extern      prema          1  COMPLETED      0:0
+33509888_0   slurm_arr+      prema          1  COMPLETED      0:0
+33509888_0.+      batch      prema          1  COMPLETED      0:0
+33509888_0.+     extern      prema          1  COMPLETED      0:0
+33509888_1   slurm_arr+      prema          1  COMPLETED      0:0
+33509888_1.+      batch      prema          1  COMPLETED      0:0
+33509888_1.+     extern      prema          1  COMPLETED      0:0
 ```
 
 In the following three examples, we will explore additional Slurm array job scenarios that are commonly used in scientific simulations.
@@ -415,7 +413,6 @@ The following Slurm job script processes a text file line by line using an array
 #SBATCH --job-name=line_word_count  ### Name of the job
 #SBATCH --cpus-per-task=1           ### Number of Tasks per CPU
 #SBATCH --mem=2G                    ### Memory required, 2 gigabyte
-#SBATCH --partition=express         ### Cheaha Partition
 #SBATCH --time=00:10:00             ### Estimated Time of Completion, 10 minutes
 ### Slurm Output file, %x is job name, %A is array job id, %a is array job index
 #SBATCH --output=logs/%x_%A_%a.out
@@ -479,7 +476,6 @@ This example job script performs the same function as the previous example [Line
 #SBATCH --job-name=dynamic_file_word_count ### Name of the job
 #SBATCH --cpus-per-task=1                  ### Number of Tasks per CPU
 #SBATCH --mem=4G                           ### Memory required, 4 gigabyte
-#SBATCH --partition=express                ### Cheaha Partition
 #SBATCH --time=00:15:00                    ### Estimated Time of Completion, 15 minutes
 ### Slurm Output file, %x is job name, %A is array job id, %a is array job index
 #SBATCH --output=logs/%x_%A_%a.out
@@ -585,7 +581,6 @@ Copy the following Slurm array job script to a file naming `file_list_word_count
 #SBATCH --job-name=file_list_word_count  ### Name of the job
 #SBATCH --cpus-per-task=1                ### Number of Tasks per CPU
 #SBATCH --mem=4G                         ### Memory required, 4 gigabyte
-#SBATCH --partition=express              ### Cheaha Partition
 #SBATCH --time=00:15:00                  ### Maximum Job Time, 15 minutes
 ### Slurm Output file, %x is job name, %A is array job id, %a is array job index
 #SBATCH --output=logs/%x_%A_%a.out
@@ -648,7 +643,6 @@ This Slurm script illustrates execution of a MATLAB script in a multithread/mult
 #SBATCH --ntasks=1                      ### Number of Tasks
 #SBATCH --cpus-per-task=4               ### Number of Tasks per CPU
 #SBATCH --mem=16G                       ### Memory required, 16 gigabyte
-#SBATCH --partition=express             ### Cheaha Partition
 #SBATCH --time=01:00:00                 ### Estimated Time of Completion, 1 hour
 #SBATCH --output=%x_%j.out              ### Slurm Output file, %x is job name, %j is job id
 #SBATCH --error=%x_%j.err               ### Slurm Error file, %x is job name, %j is job id
@@ -737,11 +731,11 @@ Parallel pool using the 'Processes' profile is shutting down.
 ```bash
 $ sacct -j 27105035
 
-       JobID    JobName  Partition    Account  AllocCPUS      State ExitCode
+       JobID    JobName    Account  AllocCPUS      State ExitCode
 ------------ ---------- ---------- ---------- ---------- ---------- --------
-27105035     multithre+    express      USER          4  COMPLETED      0:0
-27105035.ba+      batch                 USER          4  COMPLETED      0:0
-27105035.ex+     extern                 USER          4  COMPLETED      0:0
+27105035     multithre+       USER          4  COMPLETED      0:0
+27105035.ba+      batch       USER          4  COMPLETED      0:0
+27105035.ex+     extern       USER          4  COMPLETED      0:0
 ```
 
 ### Example 6: GPU Jobs
@@ -753,7 +747,7 @@ In this section there are two tutorials that show how to use (a) a single GPU, a
 <!-- markdownlint-disable MD046 -->
 !!! note
 
-    For real applications, especially AI and other large-data applications, we recommend pre-loading data onto [Local Scratch](../../data_management/storage/cheaha_storage_gpfs/local_scratch.md) to [ensure good performance](../slurm/gpu.md#ensuring-io-performance-with-a100-gpus). Don't worry about doing this for the current tutorial, but do make a note of it for your own scientific work. The difference in performance is huge, especially for AI and large-data applications.
+    For real applications, especially AI and other large-data applications, we recommend pre-loading data onto [Local Scratch](../../data_management/storage/cheaha_storage_gpfs/local_scratch.md) to [ensure good performance](../slurm/gpu.md#ensuring-io-performance-with-gpus). Don't worry about doing this for the current tutorial, but do make a note of it for your own scientific work. The difference in performance is huge, especially for AI and large-data applications.
 <!-- markdownlint-enable MD046 -->
 
 #### Initial Setup
@@ -833,7 +827,13 @@ conda activate tensorflow
 
 #### Example 6a: Single GPU Job
 
-The following slurm script can be used to run our script with a single GPU. The Slurm parameter `--gres=gpu:1` requests the GPU. Note that in order to run GPU-based jobs, either the `amperenodes` or `pascalnodes` partition must be used (please refer to our [GPU page](../slurm/gpu.md) for more information). The required modules are loaded first, followed by the Anaconda module and activation of the Conda environment named `tensorflow`. Finally, the Python script from the introduction is executed within this environment.
+The following slurm script can be used to run our script with a single GPU. The Slurm parameter `--gres=gpu:h200:1` requests a **H200** GPU node and `--gres=gpu:a100:1` requests one **A100** GPU node. Note that in order to run GPU-based jobs, either the `A100` or `H200` node must be used (please refer to our [GPU page](../slurm/gpu.md) for more information). The required modules are loaded first, followed by the Anaconda module and activation of the Conda environment named `tensorflow`. You can look up our [Tensorflow installation guide](../tutorial/pytorch_tensorflow.md). Finally, the Python script from the introduction is executed within this environment.
+
+<!-- markdownlint-disable MD046 -->
+!!! note
+    Please note you have to specify the GPU node type you want to use, we currently have a100 and h200 GPU nodes on the cluster.
+
+<!-- markdownlint-disable MD046 -->
 
 As before, copy this script to a new file `gpu-single.job`.
 
@@ -843,9 +843,8 @@ As before, copy this script to a new file `gpu-single.job`.
 #SBATCH --nodes=1                   ### Number of Nodes
 #SBATCH --ntasks=1                  ### Number of Tasks
 #SBATCH --cpus-per-task=1           ### Number of Tasks per CPU
-#SBATCH --gres=gpu:1                ### Number of GPUs
-#SBATCH --mem=16G                   ### Memory required, 16 gigabyte
-#SBATCH --partition=amperenodes     ### Cheaha Partition
+#SBATCH --gres=gpu:h200:1           ### Number of H200 GPUs selected - 1
+#SBATCH --mem=16G                   ### CPU Memory required, 16 gigabyte
 #SBATCH --time=01:00:00             ### Requested Time, 1 hour
 
 # Slurm Output and Error files, %x is job name, %j is job id
@@ -894,9 +893,9 @@ tf.Tensor(
 
 Using multiple GPUs is very similar to the single GPU job, with a couple of small, but important, changes. You must also be sure that your software is able to take advantage of multiple GPUs. Some software is designed for single-GPU usage only and, in that case, requesting more GPUs wastes resources. In this tutorial we've already designed our software to take advantage of multiple GPUs automatically.
 
-First, we need to request two GPUs with `--gres=gpu:2`. We also need to instruct Slurm how to use CPU cores that are assigned to each GPU with `--ntasks-per-socket=1`. We also need to instruct Slurm we have two tasks, one for each socket, by using `--ntasks=2` instead of `1`. Much more detail is available at our [Using Multiple GPUs](../slurm/gpu.md#using-multiple-gpus) section.
+First, we need to request two GPUs with `--gres=gpu:a100:2`. We also need to instruct Slurm how to use CPU cores that are assigned to each GPU with `--ntasks-per-socket=1`. We also need to instruct Slurm we have two tasks, one for each socket, by using `--ntasks=2` instead of `1`. Much more detail is available at our [Using Multiple GPUs](../slurm/gpu.md#using-multiple-gpus) section.
 
-All of the other parts of our script can remain the same, because we programmed it with multiple GPU use in mind.. That may not be the case for all software, so be sure to check its documentation.
+All of the other parts of our script can remain the same, because we programmed it with multiple GPU use in mind. That may not be the case for all software, so be sure to check its documentation.
 
 Let us save this script as `gpu-multiple.job`.
 
@@ -907,9 +906,8 @@ Let us save this script as `gpu-multiple.job`.
 #SBATCH --ntasks=2                ### DIFF  Number of Tasks, one for each socket
 #SBATCH --ntasks-per-socket       ### NEW   Number of Tasks per Socket
 #SBATCH --cpus-per-task=1         ###       Number of Tasks per CPU
-#SBATCH --gres=gpu:2              ### DIFF  Number of GPUs, 2 GPUs
-#SBATCH --mem=16G                 ###       Memory required, 16 gigabyte
-#SBATCH --partition=amperenodes   ###       Cheaha Partition
+#SBATCH --gres=gpu:a100:2         ### DIFF  Number of GPUs, 2 GPUs
+#SBATCH --mem=16G                 ###       CPU Memory required, 16 gigabyte
 #SBATCH --time=01:00:00           ###       Requested Time, 1 hour
 
 # Slurm Output and Error files, %x is job name, %j is job id
@@ -955,18 +953,18 @@ tf.Tensor(
 ```
 
 ```bash
-$ sacct -j 27107694 --format=JobID,JobName,Partition,Account,AllocCPUS,allocgres,State,ExitCode
+$ sacct -j 27107694 --format=JobID,JobName,Account,AllocCPUS,allocgres,State,ExitCode
 
-       JobID    JobName  Partition    Account  AllocCPUS    AllocGRES      State ExitCode
------------- ---------- ---------- ---------- ---------- ------------ ---------- --------
-27107694            gpu amperenod+      USER          1        gpu:2  COMPLETED      0:0
-27107694.ba+      batch                 USER          1        gpu:2  COMPLETED      0:0
-27107694.ex+     extern                 USER          1        gpu:2  COMPLETED      0:0
+       JobID    JobName     Account  AllocCPUS    AllocGRES      State ExitCode
+------------ ----------  ---------- ---------- ------------ ---------- --------
+27107694            gpu       USER          1        gpu:2  COMPLETED      0:0
+27107694.ba+      batch       USER          1        gpu:2  COMPLETED      0:0
+27107694.ex+     extern       USER          1        gpu:2  COMPLETED      0:0
 ```
 
 ### Example 7: Multinode Jobs
 
-The below Slurm script runs a Quantum Expresso job using the `pw.x` executable on multiple nodes. In this example, we request for 2 nodes on `amd-hdr100` partition, and the suitable Quantum Expresso module is loaded. The execution script is configured for a parallel computation of Quantum Expresso simulation across 2 nodes `N 2` and 4 MPI processes `-nk 4` for the input parameters in `pw.scf.silicon.in`. The input file `pw.scf.silicon.in` and psuedo potential file is taken from the [github page](https://pranabdas.github.io/espresso/hands-on/scf/). However this input is subject to change, hence according to your use case you can change the inputs.
+The below Slurm script runs a Quantum Expresso job using the `pw.x` executable on multiple nodes. In this example, we request for 2 CPU nodes and the suitable Quantum Expresso module is loaded. The execution script is configured for a parallel computation of Quantum Expresso simulation across 2 nodes `N 2` and 4 MPI processes `-nk 4` for the input parameters in `pw.scf.silicon.in`. The input file `pw.scf.silicon.in` and psuedo potential file is taken from the [github page](https://pranabdas.github.io/espresso/hands-on/scf/). However this input is subject to change, hence according to your use case you can change the inputs.
 
 ```bash linenums="1"
 #!/bin/bash
@@ -975,7 +973,6 @@ The below Slurm script runs a Quantum Expresso job using the `pw.x` executable o
 #SBATCH --nodes=2                       ### Number of Nodes
 #SBATCH --ntasks 4                      ### Number of Tasks
 #SBATCH --mem=64G                       ### Memory required, 64 gigabyte
-#SBATCH --partition=amd-hdr100          ### Cheaha Partition
 #SBATCH --time=12:00:00                 ### Estimated Time of Completion, 12 hour
 #SBATCH --output=%x_%j.out              ### Slurm Output file, %x is job name, %j is job id
 #SBATCH --error=%x_%j.err               ### Slurm Error file, %x is job name, %j is job id
@@ -1033,12 +1030,12 @@ Program PWSCF v.6.3MaX starts on  8Mar2024 at 13:18:37
 ```
 
 ```bash
-$ sacct -j 27108398 --format=JobID,JobName,Partition,Account,AllocCPUS,AllocNodes,State,ExitCode
+$ sacct -j 27108398 --format=JobID,JobName,Account,AllocCPUS,AllocNodes,State,ExitCode
 
-       JobID    JobName  Partition    Account  AllocCPUS AllocNodes      State ExitCode
+       JobID    JobName    Account  AllocCPUS AllocNodes      State ExitCode
 ------------ ---------- ---------- ---------- ---------- ---------- ---------- --------
-27108398      multinode amd-hdr100      USER          4          2  COMPLETED      0:0
-27108398.ba+      batch                 USER          3          1  COMPLETED      0:0
-27108398.ex+     extern                 USER          4          2  COMPLETED      0:0
-27108398.0         pw.x                 USER          4          2  COMPLETED      0:0
+27108398      multinode       USER          4          2  COMPLETED      0:0
+27108398.ba+      batch       USER          3          1  COMPLETED      0:0
+27108398.ex+     extern       USER          4          2  COMPLETED      0:0
+27108398.0         pw.x       USER          4          2  COMPLETED      0:0
 ```
