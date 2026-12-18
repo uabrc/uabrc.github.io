@@ -119,18 +119,7 @@ $ cat hostname_26035322.out
 c0156
 ```
 
-For users on Cheaha, the most common job states are
-
-```bash
-
-CA - Cancelled
-CG - Completing
-PD - Pending
-R - Running
-CD - Completed
-F - Failed
-TO - Timeout
-```
+Other states are possible. A complete list of job states is available at the [Official Documentation](https://slurm.schedmd.com/sacct.html#SECTION_JOB-STATE-CODES).
 
 ### Example 2: Sequential Job
 
@@ -758,7 +747,7 @@ In this section there are two tutorials that show how to use (a) a single GPU, a
 <!-- markdownlint-disable MD046 -->
 !!! note
 
-    For real applications, especially AI and other large-data applications, we recommend pre-loading data onto [Local Scratch](../../data_management/storage/cheaha_storage_gpfs/local_scratch.md) to [ensure good performance](../slurm/gpu.md#ensuring-io-performance-with-a100-gpus). Don't worry about doing this for the current tutorial, but do make a note of it for your own scientific work. The difference in performance is huge, especially for AI and large-data applications.
+    For real applications, especially AI and other large-data applications, we recommend pre-loading data onto [Local Scratch](../../data_management/storage/cheaha_storage_gpfs/local_scratch.md) to [ensure good performance](../slurm/gpu.md#ensuring-io-performance-with-gpus). Don't worry about doing this for the current tutorial, but do make a note of it for your own scientific work. The difference in performance is huge, especially for AI and large-data applications.
 <!-- markdownlint-enable MD046 -->
 
 #### Initial Setup

@@ -42,18 +42,12 @@ Questions to ask yourself before requesting resources:
 1. How is the software I'm using programmed?
 
     - Can it use a GPU? Request one. Don't forget to consider...
-        - [Local Scratch](../data_management/storage/cheaha_storage_gpfs/local_scratch.md) for [IO performance](../cheaha/slurm/gpu.md#ensuring-io-performance-with-a100-gpus).
+        - [Local Scratch](../data_management/storage/cheaha_storage_gpfs/local_scratch.md) for [IO performance](../cheaha/slurm/gpu.md#ensuring-io-performance-with-gpus).
         - `--ntasks-per-socket` when using [Multiple GPUs](../cheaha/slurm/gpu.md#using-multiple-gpus).
     - Can it use multiple cores? Request more than one core.
     - Is it single-threaded? Request only one core.
     - Does it use MPI? Request multiple nodes.
     - Be sure to check all of the flags, configuration, and options for the software, or these changes may not work.
-
-1. Which partition is most appropriate?
-
-    - More than 40 GB memory and queue wait times are long? Try `largemem*`.
-    - Need a GPU? Use `pascalnodes*` or `amperenodes*`.
-    - Software works with AMD? Try `amd-hdr100`.
 
 <!-- markdownlint-disable MD046 -->
 !!! note

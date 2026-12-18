@@ -17,6 +17,12 @@ The command `sbatch` accepts script files as input. Scripts should be written in
     - Compute nodes: Dedicated nodes for running research computation tasks.
 - Core: A single unit of computational processing, not to be confused with a CPU, which may have many cores.
 - Partition: A logical subset of nodes sharing computational features. Different partitions have different resource limits, priorities, and hardware.
+<!-- markdownlint-disable MD046 -->
+!!! note
+
+  You no longer need to specify a partition to request resources on the cluster. Slurm now automatically selects a partition when you request for resources.
+<!-- markdownlint-enable MD046 -->
+
 - Job: A collection of commands that require computational resources to perform. Can be interactive with `srun` or submitted to the scheduler with `srun` or `sbatch`.
 - Batch Job: An array of jobs which all have the same plan for execution, but may vary in terms of input and output. Only available in non-interactive batch mode via `sbatch`
 - Job ID: The unique number representing the job, returned by `srun` and `sbatch`. Stored in `$SLURM_JOB_ID` within a job.
@@ -27,10 +33,6 @@ The command `sbatch` accepts script files as input. Scripts should be written in
 Slurm has many flags a researcher can use when creating a job, but a short list of the most important ones for are described below. It is highly recommended to be as explicit as possible with flags and not rely on system defaults. Explicitly using the flags below makes your scripts more portable, shareable and reproducible.
 
 {{ read_csv('cheaha/res/job_submit_flags.csv', keep_default_na=False) }}
-
-### Available Partitions for `--partition`
-
-Please see [Cheaha Hardware](../hardware.md#summary) for more information. Remember, the smaller your resource request, the sooner your job will get through the queue.
 
 ### Requesting GPUs
 
@@ -75,7 +77,6 @@ Below is an example batch job script. To test it, copy and paste it into a plain
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=1G
-#SBATCH --partition=express
 #SBATCH --time=00:10:00
 #SBATCH --output=%x_%j.out
 #SBATCH --error=%x_%j.err
@@ -96,7 +97,6 @@ There is a lot going on in the above script, so let's break it down. There are t
 
     - Line 3: The job name is `test`.
     - Lines 4-7: The job will have 1 node, with 1 core and 1 GB of memory.
-    - Line 8: The job will be on the express partition.
     - Line 9: The job will be no longer than 10 minutes, and will be terminated if it runs over.
     - Line 10: Any standard output (`stdout`) will be written to the file `test_$SLURM_JOB_ID.out` in the same directory as the script, whatever the `$SLURM_JOB_ID` happens to be when the job is submitted. The name comes from `%x` equal to `test`, the `--job-name`, and `%j` equal to the Job ID.
     - Line 11: Any error output (`stderr`) will be written to a different file `test_$SLURM_JOB_ID.err` in the same directory.
@@ -118,7 +118,6 @@ To test the script below, copy and paste it into a plain text file `testarrayjob
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=1G
-#SBATCH --partition=express
 #SBATCH --time=00:10:00
 #SBATCH --output=%x_%A_%a.out
 #SBATCH --error=%x_%A_%a.err
@@ -187,13 +186,13 @@ You can use `srun` for working on short interactive tasks such as [creating an A
 Let us see how to acquire a compute node quickly using `srun`. You can run interactive job using `srun` command with the `--pty /bin/bash` flag. Here is an example,
 
 ```bash
-$srun --ntasks=2 --time=01:00:00 --mem-per-cpu=8G --partition=medium --job-name=test_srun --pty /bin/bash
+$srun --ntasks=2 --time=01:00:00 --mem-per-cpu=8G --job-name=test_srun --pty /bin/bash
 
 srun: job 21648044 queued and waiting for resources
 srun: job 21648044 has been allocated resources
 ```
 
-The above example allocates a compute node with a 8GB of RAM on a `medium` partition with `--ntasks=2` to run short tasks.
+The above example allocates a compute node with a 8GB of RAM with `--ntasks=2` to run short tasks.
 
 ### `srun` for Running Parallel Jobs
 
@@ -204,7 +203,6 @@ The above example allocates a compute node with a 8GB of RAM on a `medium` parti
 #SBATCH --nodes=2
 #SBATCH --ntasks-per-node=1
 #SBATCH --job-name=srun_test
-#SBATCH --partition=long
 #SBATCH --time=05:00
 #SBATCH --mem=4G
 
@@ -226,11 +224,10 @@ Here is another example of running different independent programs simultaneously
 #SBATCH --ntasks=8
 #SBATCH --ntasks-per-node=4
 #SBATCH --cpus-per-task=1
-#SBATCH --partition=amd-hdr100
 #SBATCH --time=05:00
 #SBATCH --mem-per-cpu=1G
 
-#Partioning of resources for two different tasks
+#Allocation of resources for two different tasks
 #STEP 1
 srun --nodes=1 --ntasks=4 hostname
 #STEP 2
@@ -281,7 +278,7 @@ Questions to ask yourself when requesting job resources:
 1. How large is the data I'm working with?
 1. Do my pipelines keep large amounts of data in memory?
 1. How long should my job take?
-    1. For example, do not request 50 hours time for a 15 hour process. Have a reasonable buffer included to account for unexpected processing delays, but do not request the maximum time on a partition if that's unnecessary.
+    1. For example, do not request 50 hours time for a 15 hour process. Have a reasonable buffer included to account for unexpected processing delays, but do not request the maximum time if that's unnecessary.
 
 <!-- markdownlint-disable MD046 -->
 !!! note

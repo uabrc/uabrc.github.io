@@ -14,7 +14,7 @@ squeue -u $USER
 
 The output of `squeue` will look like:
 
-![!Output from squeue.](./images/squeue_output.png)
+![!Output from squeue](./images/squeue_output.png)
 
 By default the fields displayed are `jobid`, `partition`, `jobname` as `name`, BlazerID as `user`, job state as `st`, total run time as `time`, number of nodes as `node`, and the list of nodes as `nodelist`, used for each job a researcher has submitted.
 
@@ -32,9 +32,6 @@ scancel <jobid>
 
 # cancel specific job array IDs, specified as single number or a range
 scancel <jobid_arrayid>
-
-# cancel all jobs on a partition for the user
-scancel -p <partition>
 
 # cancel all jobs for a researcher
 scancel -u $USER

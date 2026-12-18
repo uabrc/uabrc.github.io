@@ -3,7 +3,6 @@ Flag,Short,Environment Variable,Description,sbatch,srun
 ,,`SLURM_JOB_ID`,Job ID number of running job or array task. May differ from `SLURM_ARRAY_JOB_ID` depending on array task index,[sbatch](https://slurm.schedmd.com/sbatch.html#OPT_SLURM_JOB_ID),[srun](https://slurm.schedmd.com/srun.html#OPT_SLURM_JOB_ID)
 `--output`,`-o`,`SBATCH_OUTPUT`,Path to file storing text output.,[sbatch](https://slurm.schedmd.com/sbatch.html#OPT_output),[srun](https://slurm.schedmd.com/srun.html#OPT_output)
 `--error`,`-e`,`SBATCH_ERROR`,Path to file storing error output.,[sbatch](https://slurm.schedmd.com/sbatch.html#OPT_error),[srun](https://slurm.schedmd.com/srun.html#OPT_error)
-`--partition`,`-p`,`SBATCH_PARTITION`,Partition to submit job to. More details below.,[sbatch](https://slurm.schedmd.com/sbatch.html#OPT_partition),[srun](https://slurm.schedmd.com/srun.html#OPT_partition)
 `--time`,`-t`,`SBATCH_TIMELIMIT`,Maximum allowed runtime of job. Allowed formats below.,[sbatch](https://slurm.schedmd.com/sbatch.html#OPT_time),[srun](https://slurm.schedmd.com/srun.html#OPT_time)
 `--nodes`,`-N`,,Number of nodes needed. Set to `1` if your software does not use MPI or if unsure.,[sbatch](https://slurm.schedmd.com/sbatch.html#OPT_nodes),[srun](https://slurm.schedmd.com/srun.html#OPT_nodes)
 `--ntasks`,`-n`,`SLURM_NTASKS`,Number of tasks planned per node. Mostly used for bookkeeping and calculating total cpus per node. If unsure set to `1`.,[sbatch](https://slurm.schedmd.com/sbatch.html#OPT_ntasks),[srun](https://slurm.schedmd.com/srun.html#OPT_ntasks)

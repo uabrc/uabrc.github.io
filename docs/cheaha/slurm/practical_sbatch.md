@@ -55,7 +55,6 @@ The preamble of an `sbatch` job script instructs Slurm how to queue the job and 
 #SBATCH --output=%x-%A-%a.log
 #SBATCH --error=%x-%A-%a.log
 
-#SBATCH --partition=express
 #SBATCH --time=00:02:00
 
 #SBATCH --ntasks=1
@@ -234,7 +233,6 @@ For reference, here are the full scripts.
 #SBATCH --output=%x-%A-%a.log
 #SBATCH --error=%x-%A-%a.log
 
-#SBATCH --partition=express
 #SBATCH --time=00:02:00
 
 #SBATCH --ntasks=1

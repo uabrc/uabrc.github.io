@@ -1,6 +1,6 @@
 # Introduction to Slurm
 
-All work on Cheaha must be submitted to our fair-share job queueing system, Slurm. Slurm is a collection of software packages enabling researchers to use resources on Cheaha. Researchers write job scripts that tell Slurm what commands to run and what resources are needed. Scripts submitted using the `sbatch` command are queued by Slurm. Resources are allocated when as they become available.
+All work on Cheaha must be submitted to our fair-share job queueing system, Slurm. Slurm (Simple Linux Utility for Resource Management) allows researchers to submit, schedule, and monitor computational jobs, while efficiently sharing resources among multiple users on Cheaha. Researchers write job scripts that tell Slurm what commands to run and what resources are needed. Scripts submitted using the `sbatch` command are queued by Slurm. Resources are allocated as they become available.
 
 The official Slurm documentation can be found at [the Slurm website](https://slurm.schedmd.com/). The official [Slurm Quickstart](https://slurm.schedmd.com/quickstart.html) may help you get oriented.
 
@@ -25,9 +25,9 @@ Slurm measures priority as a single number, and the highest value generally is f
 
 {{ read_csv("cheaha/slurm/res/priority_factor.csv") }}
 
-The fastest way to queue a job is to request minimal resources and time, have a smaller share of total resources already used, and use the shortest partition possible.
+The fastest way to queue a job is to request minimal resources and time, have a smaller share of total resources already used.
 
-Given two or more jobs with equal priority, the job on the partition with the largest "Priority Tier" value goes first.
+Given two or more jobs with equal priority, the job with the largest "Priority Tier" value goes first.
 
 The scheduler cannot predict the future. If a job enters the queue with a higher priority than yours, it will start before yours. This may lead to a situation where your job no longer fits on any of the nodes. If this happens your job will have to wait until sufficient space opens regardless of its priority value. A possible strategy to minimize the risk of preemption is to request fewer resources per node, to more readily fill available space.
 
