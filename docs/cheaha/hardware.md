@@ -13,7 +13,6 @@ The following hardware summaries may be useful for selecting partitions for work
 ### Summary
 
 The table below contains a summary of the computational resources available on Cheaha and relevant Quality of Service (QoS) Limits. QoS limits allow us to balance usage and ensure fairness for all researchers using the cluster. QoS limits are not a guarantee of resource availability.
-
 In the table, [Slurm](./slurm/introduction.md) partitions are grouped by shared QoS limits on cores, memory, and GPUs. Node limits are applied to partitions independently. All limits are applied to researchers independently.
 
 Examples of how to make use of the table:
@@ -36,6 +35,14 @@ Detailed hardware information, including processor and GPU makes and models, cor
 {{ read_csv('cheaha/res/hardware_full_all.csv', keep_default_na=False) }}
 
 [Download the full table](./res/hardware_full_all.csv).
+
+{{ read_csv('cheaha/res/hardware_full_all_new.csv', keep_default_na=False) }}
+
+[Download the full table](./res/hardware_full_all_new.csv).
+
+{{ read_csv('cheaha/res/gpu_node_all.csv', keep_default_na=False) }}
+
+[Download the full table](./res/gpu_node_all.csv).
 
 The table below is a theoretical analysis of FLOPS (floating point operations per second) based on processor instructions and core counts, and is not a reflection of efficiency in practice.
 
