@@ -1,9 +1,7 @@
 ---
 date: 2026-12-28T18:00:00-05:00
 categories:
-    - Maintenance
     - Known Issues
-    - Releases
 ---
 
 # Using Singularity on Cheaha Compute Nodes
